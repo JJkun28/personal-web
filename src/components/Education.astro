@@ -1,7 +1,7 @@
 ---
 // 教育经历：一所学校一张 16:9 卡片（和照片同比例），宽屏两张并排。第一行中文（学校 · 专业学位 · 时间），第二行英文。
 // 有照片的卡片：鼠标移上去时照片作为卡片背景从下往上滚进来，移开后继续往上滚走。
-// 触屏设备没有「悬停」，不显示照片。数据在 src/data/education.ts。
+// 触屏设备没有「悬停」，不显示照片。整张卡片可点，进入详情页 education/<slug>.html。数据在 src/data/education.ts。
 import { education } from '../data/education';
 ---
 
@@ -11,30 +11,32 @@ import { education } from '../data/education';
     <ul class="list">
       {
         education.map((item) => (
-          <li class:list={['card', { 'has-photo': item.image }]}>
-            {item.image && (
-              <span class="bg" data-state="below" aria-hidden="true">
-                <img
-                  src={item.image.src}
-                  alt=""
-                  decoding="async"
-                  fetchpriority="low"
-                  style={item.image.position ? `object-position: ${item.image.position}` : undefined}
-                />
+          <li>
+            <a class:list={['card', { 'has-photo': item.image }]} href={`education/${item.slug}.html`}>
+              {item.image && (
+                <span class="bg" data-state="below" aria-hidden="true">
+                  <img
+                    src={item.image.src}
+                    alt=""
+                    decoding="async"
+                    fetchpriority="low"
+                    style={item.image.position ? `object-position: ${item.image.position}` : undefined}
+                  />
+                </span>
+              )}
+              <span class="text">
+                <span class="cn">
+                  <span class="school">{item.school}</span>
+                  <span class="degree">{item.degree}</span>
+                </span>
+                <span class="en">
+                  {item.schoolEn} · {item.degreeEn}
+                </span>
               </span>
-            )}
-            <span class="text">
-              <span class="cn">
-                <span class="school">{item.school}</span>
-                <span class="degree">{item.degree}</span>
+              <span class="time">
+                {item.start} – {item.end}
               </span>
-              <span class="en">
-                {item.schoolEn} · {item.degreeEn}
-              </span>
-            </span>
-            <span class="time">
-              {item.start} – {item.end}
-            </span>
+            </a>
           </li>
         ))
       }
@@ -91,6 +93,20 @@ import { education } from '../data/education';
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  /* 和项目拼图一样：悬停时轻轻缩小，移开后弹回原大小 */
+  .card:hover {
+    transform: scale(0.98);
+    text-decoration: none;
+  }
+
+  .card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   /* 背景照片层：默认藏在卡片下方 */
@@ -191,6 +207,12 @@ import { education } from '../data/education';
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
     .bg {
       transform: none;
       opacity: 0;

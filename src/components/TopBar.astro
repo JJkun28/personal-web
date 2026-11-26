@@ -4,8 +4,14 @@ import { rootOf } from '../lib/paths';
 
 // 顶部栏：左边 JZ，右边「联系方式」。
 // 首页：JZ 回到顶部，联系方式跳到页面底部的联系模块。
-// 项目详情页：一开始和首页一样（链接指回首页）；往下滑到正文里的「← 返回项目」碰到顶部栏时，
-// 顶部栏平滑切换成常驻的「← 返回项目」，滑回去又换回来。
+// 详情页：一开始和首页一样（链接指回首页）；往下滑到正文里的「← 返回…」碰到顶部栏时，
+// 顶部栏平滑切换成常驻的「← 返回…」，滑回去又换回来。
+// back 决定返回到首页哪个区、按钮写什么（href 相对网站根目录），默认返回项目区。
+interface Props {
+  back?: { href: string; label: string };
+}
+
+const { back = { href: 'index.html#projects', label: '返回项目' } } = Astro.props;
 const root = rootOf(Astro.url);
 const isHome = !root;
 const home = isHome ? '#top' : `${root}index.html`;
@@ -32,8 +38,8 @@ const contact = isHome ? '#contact' : `${root}index.html#contact`;
     <a class="pill" href={contact}>联系方式</a>
     {
       !isHome && (
-        <a class="pill docked-back" href={`${root}index.html#projects`} data-back>
-          <span aria-hidden="true">←</span> 返回项目
+        <a class="pill docked-back" href={`${root}${back.href}`} data-back>
+          <span aria-hidden="true">←</span> {back.label}
         </a>
       )
     }
@@ -41,7 +47,7 @@ const contact = isHome ? '#contact' : `${root}index.html#contact`;
 </div>
 
 <script>
-  // 从首页点进来的：用浏览器的「后退」，回到点击前的滚动位置；直接打开详情页的：跳到首页项目区
+  // 从首页点进来的：用浏览器的「后退」，回到点击前的滚动位置；直接打开详情页的：跳到首页对应的区
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-back]')) {
     link.addEventListener('click', (e) => {
       const ref = document.referrer ? new URL(document.referrer) : null;
@@ -54,7 +60,7 @@ const contact = isHome ? '#contact' : `${root}index.html#contact`;
     });
   }
 
-  // 正文里的「返回项目」滑到顶部栏下面时，顶部栏切换成返回按钮
+  // 正文里的「返回…」滑到顶部栏下面时，顶部栏切换成返回按钮
   const bar = document.querySelector<HTMLElement>('.topbar');
   const anchor = document.querySelector<HTMLElement>('[data-back-anchor]');
   if (bar && anchor) {
