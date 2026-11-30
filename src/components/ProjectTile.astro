@@ -27,14 +27,17 @@ const mid = pets ? (pets.length - 1) / 2 : 0;
       </div>
     ) : (
       cover && (
-        <img
-          class:list={['cover', { contain: cover.fit === 'contain', pixel: cover.pixel }]}
-          src={cover.src}
-          alt={cover.alt}
-          style={cover.position ? `object-position: ${cover.position}` : undefined}
-          loading="lazy"
-          decoding="async"
-        />
+        <picture>
+          {cover.still && <source media="(prefers-reduced-motion: reduce)" srcset={cover.still} />}
+          <img
+            class:list={['cover', { contain: cover.fit === 'contain', pixel: cover.pixel }]}
+            src={cover.src}
+            alt={cover.alt}
+            style={cover.position ? `object-position: ${cover.position}` : undefined}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       )
     )
   }
@@ -111,6 +114,14 @@ const mid = pets ? (pets.length - 1) / 2 : 0;
     display: grid;
     place-items: center;
     opacity: 0;
+    --sprite-play: paused;
+  }
+
+  /* 窄屏和触屏不会出现「被挤小」，直接不渲染，精灵图也不会下载 */
+  @media (max-width: 639px), (hover: none) {
+    .squeeze {
+      display: none;
+    }
   }
 
   /* 桌宠合集：收起时叠成一摞、略微错开倾斜；悬停时摊开 */

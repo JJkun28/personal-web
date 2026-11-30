@@ -1,5 +1,6 @@
 ---
 // 横排精灵图动画：按每帧时长逐帧播放。高度由外层的 --sprite-h 决定，宽度按比例算。
+// 外层把 --sprite-play 设成 paused 可以暂停（默认播放）。
 import type { Sprite } from '../data/projects';
 
 interface Props {
@@ -23,7 +24,7 @@ const style = [
   `background-image: url('${sprite.src}')`,
   `background-size: ${sprite.frames * 100}% 100%`,
   `width: calc(var(--sprite-h, 110px) * ${sprite.width} / ${sprite.height})`,
-  `animation: ${name} ${total}ms step-end infinite`,
+  `animation: ${name} ${total}ms step-end infinite var(--sprite-play, running)`,
 ].join('; ');
 ---
 

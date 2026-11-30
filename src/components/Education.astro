@@ -1,7 +1,7 @@
 ---
 // 教育经历：一所学校一张 16:9 卡片（和照片同比例），宽屏两张并排。第一行中文（学校 · 专业学位 · 时间），第二行英文。
 // 有照片的卡片：鼠标移上去时照片作为卡片背景从下往上滚进来，移开后继续往上滚走。
-// 触屏设备没有「悬停」，不显示照片。整张卡片可点，进入详情页 education/<slug>.html。数据在 src/data/education.ts。
+// 触屏设备没有「悬停」，照片直接铺在卡片上。整张卡片可点，进入详情页 education/<slug>.html。数据在 src/data/education.ts。
 import { education } from '../data/education';
 ---
 
@@ -225,6 +225,26 @@ import { education } from '../data/education';
     .bg[data-state='out'] {
       transform: none;
       opacity: 0;
+    }
+  }
+
+  /* 触屏没有悬停：照片一直铺在卡片上，文字用照片上的白色 */
+  @media (hover: none) {
+    .bg,
+    .bg[data-state] {
+      transform: none;
+      opacity: 1;
+      transition: none;
+    }
+    .has-photo .text {
+      color: #fff;
+    }
+    .has-photo .time,
+    .has-photo .en {
+      color: rgb(255 255 255 / 0.88);
+    }
+    .has-photo .time {
+      text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
     }
   }
 </style>

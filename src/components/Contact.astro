@@ -3,6 +3,9 @@
 import { site } from '../data/site';
 const year = new Date().getFullYear();
 const githubUser = site.github.replace(/^https?:\/\/github\.com\//, '');
+// 邮箱不直接写进 HTML（防爬虫收集）：拆成 @ 前后两段、各自倒序，浏览器里再拼回来
+const reverse = (s: string) => [...s].reverse().join('');
+const [emailUser, emailDomain] = site.email.split('@');
 ---
 
 <section id="contact">
@@ -18,8 +21,9 @@ const githubUser = site.github.replace(/^https?:\/\/github\.com\//, '');
           </svg>
         </span>
         <span class="label">邮箱</span>
-        <a class="value" href={`mailto:${site.email}`}>{site.email}</a>
-        <button class="copy" type="button" data-copy={site.email} data-label="复制邮箱">复制邮箱</button>
+        <a class="value" data-email-u={reverse(emailUser)} data-email-d={reverse(emailDomain)}>&nbsp;</a>
+        <noscript><span class="value">开启 JavaScript 后显示邮箱</span></noscript>
+        <button class="copy" type="button" data-copy="" data-label="复制邮箱">复制邮箱</button>
       </li>
 
       <li class="card">
@@ -60,6 +64,17 @@ const githubUser = site.github.replace(/^https?:\/\/github\.com\//, '');
 </footer>
 
 <script>
+  // 拼回邮箱：填进链接、显示文字和「复制邮箱」按钮
+  const emailLink = document.querySelector<HTMLAnchorElement>('#contact [data-email-u]');
+  if (emailLink) {
+    const rev = (s = '') => [...s].reverse().join('');
+    const email = `${rev(emailLink.dataset.emailU)}@${rev(emailLink.dataset.emailD)}`;
+    emailLink.href = `mailto:${email}`;
+    emailLink.textContent = email;
+    const copyBtn = emailLink.parentElement?.querySelector<HTMLButtonElement>('button[data-copy]');
+    if (copyBtn) copyBtn.dataset.copy = email;
+  }
+
   for (const btn of document.querySelectorAll<HTMLButtonElement>('#contact button[data-copy]')) {
     btn.addEventListener('click', async () => {
       try {

@@ -28,6 +28,8 @@ export interface Cover {
   pixel?: boolean;
   width?: number;
   height?: number;
+  // 封面是动图时可选：一张静态图，开了「减少动态效果」的访客看到的是它
+  still?: string;
 }
 
 // 横排精灵图（一行 frames 帧，每帧 width × height），按 durations（毫秒）逐帧播放
@@ -199,6 +201,7 @@ export const projects: Project[] = [
       pixel: true,
       width: 720,
       height: 212,
+      still: 'images/projects/claude-pet-cover-still.webp',
     },
     squeezeCover: {
       src: 'images/ghost-squeak-review-row.png',

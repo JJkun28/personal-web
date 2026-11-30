@@ -25,14 +25,17 @@ const { cover } = project;
     {
       cover && (
         <div class:list={['hero', { contain: cover.fit === 'contain' }]} style={`--hero-bg: ${cover.bg ?? 'var(--surface-2)'}`}>
-          <img
-            src={`${root}${cover.src}`}
-            alt={cover.alt}
-            width={cover.width}
-            height={cover.height}
-            class:list={{ pixel: cover.pixel }}
-            decoding="async"
-          />
+          <picture>
+            {cover.still && <source media="(prefers-reduced-motion: reduce)" srcset={`${root}${cover.still}`} />}
+            <img
+              src={`${root}${cover.src}`}
+              alt={cover.alt}
+              width={cover.width}
+              height={cover.height}
+              class:list={{ pixel: cover.pixel }}
+              decoding="async"
+            />
+          </picture>
         </div>
       )
     }

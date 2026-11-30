@@ -86,12 +86,13 @@ const [first, second, ...rest] = projects;
       flex-grow: 3.6;
     }
 
-    /* 第 3 块被挤小时，封面换成它的 squeezeCover 动画 */
+    /* 第 3 块被挤小时，封面换成它的 squeezeCover 动画（平时动画暂停，这时才播放） */
     .row:has(> :global(:nth-child(2):hover)) > :global(:nth-child(1) .cover) {
       opacity: 0;
     }
     .row:has(> :global(:nth-child(2):hover)) > :global(:nth-child(1) .squeeze) {
       opacity: 1;
+      --sprite-play: running;
     }
 
     /* 最大那块标题也大一点 */

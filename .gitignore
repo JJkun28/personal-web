@@ -3,5 +3,13 @@ dist/
 .astro/
 .DS_Store
 personal resume/
-personal resume/
 CLAUDE.md
+Review/
+
+# 本地环境变量和 Cloudflare 本地文件（可能含凭据）
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/

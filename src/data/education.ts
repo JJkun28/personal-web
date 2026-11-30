@@ -50,6 +50,25 @@ export const education: Education[] = [
       caption: 'Alma Mater 雕像，身后是 Low Memorial Library，哥大的标志性建筑',
       position: 'center 20%',
     },
+    photosTitle: '校园',
+    photos: [
+      {
+        src: 'images/education/columbia-butler.webp',
+        width: 1500,
+        height: 1125,
+        alt: '夜里灯火通明的 Butler 图书馆，前面是草坪，台阶上坐着学生',
+        caption: '夜里的 Butler Library，从 Low Library 的台阶望过去，中间是南草坪',
+        half: true,
+      },
+      {
+        src: 'images/education/columbia-law.webp',
+        width: 1050,
+        height: 1400,
+        alt: '法学院大楼门口上方的青铜雕塑，骑手与飞马缠在一起',
+        caption: '法学院 Jerome Greene Hall 门口的雕塑《Bellerophon Taming Pegasus》',
+        half: true,
+      },
+    ],
     courses: [
       {
         group: '概率与统计',

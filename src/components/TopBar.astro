@@ -50,6 +50,8 @@ const contact = isHome ? '#contact' : `${root}index.html#contact`;
   // 从首页点进来的：用浏览器的「后退」，回到点击前的滚动位置；直接打开详情页的：跳到首页对应的区
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-back]')) {
     link.addEventListener('click', (e) => {
+      // 按着 Ctrl / Shift / Alt / ⌘ 或不是左键：交给浏览器（比如在新标签页打开）
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const ref = document.referrer ? new URL(document.referrer) : null;
       const fromHome =
         ref && ref.origin === location.origin && /\/(index\.html)?$/.test(ref.pathname);
