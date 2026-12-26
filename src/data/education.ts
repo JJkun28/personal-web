@@ -115,6 +115,13 @@ export const education: Education[] = [
         caption: 'Memorial Union（MU），学生活动中心，门前地面上嵌着校徽',
         half: true,
       },
+      {
+        src: 'images/education/davis-milk-frog.webp',
+        width: 1500,
+        height: 1125,
+        alt: 'MU 大厅里，印着 University of California Davis 的木墙旁立着一个黄色的奶龙立牌',
+        caption: '奶龙@UCDavis: MU大厅中的奶龙立牌',
+      },
     ],
     courses: [
       {
