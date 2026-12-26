@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers 部署配置：纯静态网站，直接发布 dist/ 里的文件，不需要适配器
+  // 有了这个文件，wrangler deploy 就不会再走自动配置（自动配置会装最新版适配器，导致部署失败）
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

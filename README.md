@@ -26,5 +26,6 @@ npm run build    # 输出到 dist/
 网站跑在 Cloudflare Workers 上（Worker 名为 `personal-web`），已经和 GitHub 仓库 `JJkun28/personal-web` 关联。
 
 - 推送到 `main` 分支后，Cloudflare 会自动执行 `npm run build`，然后运行 `npx wrangler deploy` 发布。
+- 部署配置在 `wrangler.jsonc`，`wrangler` 版本固定在 `package.json` 里；升级后先用 `npx wrangler deploy --dry-run` 检查。
 - `jjkun.top` 和 `www.jjkun.top` 都绑定在这个 Worker 上，www 会跳转到主域名，http 会跳转到 https。
 - 构建和部署记录在 Cloudflare 后台：Workers 和 Pages → personal-web → 部署。
